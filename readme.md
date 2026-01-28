@@ -84,21 +84,21 @@ An intelligent code review system powered by Azure OpenAI that uses multiple spe
    }
    ```
 
-**Configure Secrets**
+3. **Configure Secrets**
 
-1. Initialize user secrets:
-```bash
-   cd src/CodeGuardAI.Console
-   dotnet user-secrets init
-```
+    1. Initialize user secrets:
+    ```bash
+    cd src/CodeGuardAI.Console
+    dotnet user-secrets init
+    ```
 
-2. Set your Azure OpenAI credentials:
-```bash
-   dotnet user-secrets set "AzureOpenAI:Endpoint" "https://your-resource.openai.azure.com/"
-   dotnet user-secrets set "AzureOpenAI:ApiKey" "your-api-key-here"
-```
+    2. Set your Azure OpenAI credentials:
+    ```bash
+    dotnet user-secrets set "AzureOpenAI:Endpoint" "https://your-resource.openai.azure.com/"
+    dotnet user-secrets set "AzureOpenAI:ApiKey" "your-api-key-here"
+    ```
 
-3. Update deployment names in `appsettings.json` if needed.
+    3. Update deployment names in `appsettings.json` if needed.
 
 3. **Build the solution**
    ```bash
@@ -147,10 +147,6 @@ The system includes a curated knowledge base of:
   - SOLID principles
   - Clean code practices
   - Design patterns
-  
-- **Testing Best Practices**
-  - TDD patterns
-  - Unit testing guidelines
 
 You can extend the knowledge base by adding markdown files to the `knowledge-base/` directory.
 
@@ -221,31 +217,14 @@ Security Issues:   6
 - **.NET 8.0**: Modern C# with latest features
 - **Azure OpenAI**: GPT-4 for analysis, Ada-002 for embeddings
 - **Model Context Protocol (MCP)**: Filesystem access
-- **Semantic Kernel** (future): For advanced orchestration
 - **Dependency Injection**: Clean architecture with testability
-
-## 🧪 Testing
-
-Run unit tests:
-```bash
-dotnet test
-```
-
-Test with sample bad code:
-```bash
-dotnet run -- ./sample-code/bad-examples
-```
 
 ## 📈 Future Enhancements
 
 - [ ] GitHub MCP integration for PR reviews
-- [ ] Azure DevOps integration
 - [ ] Support for more languages (JavaScript, TypeScript, Python)
 - [ ] Custom rule engine for organization-specific standards
 - [ ] Azure AI Search for production-scale knowledge base
-- [ ] Web UI for reports
-- [ ] Historical trend analysis
-- [ ] Team dashboards
 
 ## 🤝 Contributing
 
