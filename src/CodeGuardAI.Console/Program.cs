@@ -22,7 +22,7 @@ class Program
 ");
 
         var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
+            .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false)
             .AddEnvironmentVariables();
 
@@ -116,6 +116,7 @@ class Program
 
         // Infrastructure services
         services.AddSingleton<IAzureOpenAIService, AzureOpenAIService>();
+        services.AddMcpServer().WithTools<McpFileSystemService>();
         services.AddSingleton<IMcpFileSystemService, McpFileSystemService>();
         services.AddSingleton<IKnowledgeBaseService>(sp =>
         {

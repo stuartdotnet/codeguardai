@@ -1,6 +1,9 @@
+using System.ComponentModel;
 using CodeGuardAI.Core.Models;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Server;
 
+[McpServerToolType]
 public class McpFileSystemService : IMcpFileSystemService
 {
     private readonly ILogger<McpFileSystemService> _logger;
@@ -10,7 +13,12 @@ public class McpFileSystemService : IMcpFileSystemService
         _logger = logger;
     }
 
-    public async Task<List<CodeFile>> ReadDirectoryAsync(string directoryPath, string searchPattern = "*.cs", CancellationToken cancellationToken = default)
+    [McpServerTool(Name = "read_directory")]
+    [Description("Recursively read all code files matching a pattern in a directory.")]
+    public async Task<List<CodeFile>> ReadDirectoryAsync(
+        [Description("Directory path to scan")] string directoryPath,
+        [Description("File search pattern, e.g. *.cs or *.py (default: *.cs)")] string searchPattern = "*.cs",
+        CancellationToken cancellationToken = default)
     {
         if (!Directory.Exists(directoryPath))
         {
@@ -38,7 +46,11 @@ public class McpFileSystemService : IMcpFileSystemService
         return codeFiles;
     }
 
-    public async Task<CodeFile> ReadFileAsync(string filePath, CancellationToken cancellationToken = default)
+    [McpServerTool(Name = "read_file")]
+    [Description("Read a code file and return its path, content, language, and metadata.")]
+    public async Task<CodeFile> ReadFileAsync(
+        [Description("Absolute or relative path to the file")] string filePath,
+        CancellationToken cancellationToken = default)
     {
         if (!File.Exists(filePath))
         {
